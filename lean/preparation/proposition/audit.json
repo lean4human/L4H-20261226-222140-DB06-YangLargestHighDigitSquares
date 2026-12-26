@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length one the lower endpoint is one and zero is excluded.",
+      "clause": "length",
+      "conclusion": "Each eligible number has exactly the required number of decimal digits.",
+      "definitions": "The interval between the preceding and current powers of ten defines the length.",
+      "dependencies": "Natural powers and order suffice because the roots are positive.",
+      "hypotheses": "The lower endpoint is included while the upper endpoint is excluded.",
+      "nonvacuity": "The three-digit witness 937 lies between one hundred and one thousand.",
+      "quantifiers": "Every tested length is positive and each root ranges over naturals.",
+      "scope_and_credit": "Yang’s line five assigns the length to the root itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the root three only the units digit of its square is tested.",
+      "clause": "square",
+      "conclusion": "This includes the leading digit and discards all positions above it.",
+      "definitions": "The square is the second natural power of the candidate root.",
+      "dependencies": "The test uses the length bound to ensure a strictly positive square.",
+      "hypotheses": "A power of ten must not exceed the square for its position to be tested.",
+      "nonvacuity": "The square of 937 has six occupied positions even though the root has three.",
+      "quantifiers": "Every occupied position of the square is tested for each eligible root.",
+      "scope_and_credit": "The squared value is the object of Yang’s digit condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A digit equal to five fails. An internal zero also fails.",
+      "clause": "digits",
+      "conclusion": "A natural remainder greater than five is one of six, seven, eight or nine.",
+      "definitions": "Division by the place value followed by remainder modulo ten extracts the digit.",
+      "dependencies": "The quotient and remainder are evaluated in natural arithmetic.",
+      "hypotheses": "The position must be occupied but internal zero digits are still tested.",
+      "nonvacuity": "The digits of 877969 are all in the allowed set.",
+      "quantifiers": "For each qualifying position the digit must exceed five.",
+      "scope_and_credit": "The restriction in line five is shared by the data and the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty set cannot supply a maximum. Equality with the candidate is allowed.",
+      "clause": "max",
+      "conclusion": "Attainment and comparison together give the exact maximum.",
+      "definitions": "A maximum is an eligible value that dominates the whole eligible set.",
+      "dependencies": "The quantified comparison uses exactly the same eligibility predicate.",
+      "hypotheses": "The candidate itself must pass both the length and square tests.",
+      "nonvacuity": "At length three I found no success among the sixty-two larger roots.",
+      "quantifiers": "The upper bound is tested against every eligible root of the given length.",
+      "scope_and_credit": "The word largest in the definition requires the universal comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter four appending six to the eight-digit root gives too small a value.",
+      "clause": "start",
+      "conclusion": "The first required pair has ten and eleven digits.",
+      "definitions": "The paired lengths are twice the parameter and one more than that.",
+      "dependencies": "Natural multiplication and addition give the two positive lengths.",
+      "hypotheses": "The threshold governs both formulas without an upper bound.",
+      "nonvacuity": "At five the two candidates are 9999833333 and 99998333336.",
+      "quantifiers": "The universal quantifier covers all natural parameters at least five.",
+      "scope_and_credit": "Sloane’s revision twenty-eight makes the joint threshold explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lower threshold the gap equals 166667 and is smaller than the power.",
+      "clause": "even",
+      "conclusion": "The subtraction produces the exact proposed root for the even length.",
+      "definitions": "The gap from one hundred to the parameter power is the indicated quotient by three.",
+      "dependencies": "The quotient is below the power because ten to the parameter power is at least 100000.",
+      "hypotheses": "Ten is one modulo three, so the numerator is divisible by three.",
+      "nonvacuity": "For parameter five the result is 9999833333.",
+      "quantifiers": "Every parameter in the specified range has its own even candidate.",
+      "scope_and_credit": "Wang corrected the exponents in Yang’s even formula in revision eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A larger eligible value at even length refutes the conjunction by itself.",
+      "clause": "joint",
+      "conclusion": "The even value must be attained and every competing root bounded by it.",
+      "definitions": "The first maximum binds the explicit even value to the sequence.",
+      "dependencies": "The odd formula then refers to this same maximum by uniqueness.",
+      "hypotheses": "The comparison is over all eligible roots at twice the parameter.",
+      "nonvacuity": "The even values at parameters five through ten all pass my finite check.",
+      "quantifiers": "At every allowed parameter both maximum statements must hold together.",
+      "scope_and_credit": "The first equality and the connecting word in line seven join the two requirements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ten-digit value gives the eleven-digit witness, and the eight-digit case lies outside the range.",
+      "clause": "odd",
+      "conclusion": "This appended number must itself be eligible and bound every odd-length competitor.",
+      "definitions": "Multiplication by ten and addition of six append the final digit six.",
+      "dependencies": "Uniqueness of each attained maximum justifies replacing the source value by the explicit formula.",
+      "hypotheses": "The even candidate is the preceding maximum by the first conjunct.",
+      "nonvacuity": "The eleven-digit square is 9999666669977768888896.",
+      "quantifiers": "Every allowed parameter gives an odd length one greater than the even length.",
+      "scope_and_credit": "Yang added the odd rule in revision twenty and it appears on line eight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8028f37c9ce74b86bee3cce188542950baaf94fdd8ad51b52e24ed481bb49587",
+  "repository": "lean4human/L4H-20261226-222140-DB06-YangLargestHighDigitSquares",
+  "reviewer_operation": "site-review-yl71SlL5VwV0eEQS9slMmeb_GckqaNZ7xs9z9mghCIg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assertion requires both maxima for each parameter from five onward. The first maximum identifies the explicit even root, so substituting it in the formula for the odd partner preserves the source condition. Both maximum predicates require attainment and the full comparison. The threshold and the exact division agree with the final edition.",
+  "source_digest": "004394556c2c76f033bee3a9521b1730e83e9433ecce5d8e9c4fadbc771ce1f8",
+  "target_id": "proposition"
+}

@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n-digit number",
+      "id": "length",
+      "lean_fragment": "10 ^ (d - 1) ≤ x ∧ x < 10 ^ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose square",
+      "id": "square",
+      "lean_fragment": "10 ^ i ≤ x ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "only digits greater than 5",
+      "id": "digits",
+      "lean_fragment": "5 < (x ^ 2 / 10 ^ i) % 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "largest",
+      "id": "max",
+      "lean_fragment": "yangAdmissible d x ∧ ∀ y : ℕ, yangAdmissible d y → y ≤ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all n >= 5",
+      "id": "start",
+      "lean_fragment": "∀ n : ℕ, 5 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "100^n - (5*10^n + 1)/3",
+      "id": "even",
+      "lean_fragment": "100 ^ n - (5 * 10 ^ n + 1) / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2*n) =",
+      "id": "joint",
+      "lean_fragment": "yangMaximum (2 * n) (yangEven n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2*n + 1) = 10*a(2*n) + 6",
+      "id": "odd",
+      "lean_fragment": "yangMaximum (2 * n + 1) (10 * yangEven n + 6)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-19fc5cd9f075ea376bb9ebd35633b888f191e395",
+  "reading": {
+    "en": {
+      "contribution": "The two proposed roots must work and be maximal for every parameter from five onward. One larger qualifying root at either length would disprove the conjecture.",
+      "credit": "Zhining Yang proposed the pattern and gave the odd formula. Jinyuan Wang corrected the even formula and raised the question of maximality in December 2024. N. J. A. Sloane made the common threshold explicit in January 2025.",
+      "motivation": "The largest ten-digit root ends in a run of threes. Appending six gives the largest eleven-digit root. Doing this to the largest eight-digit root would miss the nine-digit maximum. Does the pattern persist from ten digits onward?",
+      "statement": "For each positive integer $d$, let $a(d)$ be the largest $d$-digit positive integer whose square uses only the decimal digits $6,7,8,9$, when such an integer exists.\n\nFor every integer $n\\ge5$, do both maxima exist with\n\n$$a(2n)=100^n-\\frac{5\\cdot10^n+1}{3},\\qquad a(2n+1)=10a(2n)+6\\,?$$",
+      "title": "Largest numbers whose squares use only digits greater than five"
+    },
+    "zh": {
+      "contribution": "从参数五起，两种候选数都要符合条件并且最大。只要在其中一个位数找到一个更大的合格数，就能否定猜想。",
+      "credit": "Zhining Yang 提出这一规律并给出奇数位公式。Jinyuan Wang 于 2024 年 12 月修正偶数位公式并提出最大性问题。N. J. A. Sloane 于 2025 年 1 月明确了两个公式共用的参数下界。",
+      "motivation": "符合要求的最大十位数以一串三结尾，末尾添六恰是符合要求的最大十一位数。对八位数这样做却会错过九位数的最大值。从十位数起，这一规律是否一直成立？",
+      "statement": "对每个正整数 $d$，考虑平方的十进制数字都属于 $\\{6,7,8,9\\}$ 的 $d$ 位正整数。若存在这样的数，记其中最大的为 $a(d)$。\n\n是否对每个整数 $n\\ge5$，这两个最大值都存在且满足\n\n$$a(2n)=100^n-\\frac{5\\cdot10^n+1}{3},\\qquad a(2n+1)=10a(2n)+6\\,?$$",
+      "title": "平方的每一位数字都大于五的最大整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-222140-DB06-YangLargestHighDigitSquares",
+  "review_scope": {
+    "boundary_cases": "The first pair has ten and eleven digits. Since ten is one modulo three, five times ten to the power n plus one is divisible by three. For n at least five its quotient is smaller than one hundred to the power n. The digit test includes units and the leading digit.",
+    "correspondence": {
+      "conclusion": "At each parameter from five onward the two given values attain the maxima at the corresponding even and odd lengths.",
+      "correspondence": "The first conjunct makes the explicit even value the maximum. Substitution in the odd formula then gives ten times that same value plus six. Each maximum includes eligibility and a universal upper bound.",
+      "definitions": "The length d and root x are natural numbers. The lengths under consideration are positive. Base ten powers bound the root. Division and remainder extract the digits of its square.",
+      "hypotheses": "For each positive integer $d$, consider integers $x$ with $10^{d-1}\\le x<10^d$. Use the usual decimal expansion of $x^2$ without leading zeros.",
+      "reviewer": "site-review-yl71SlL5VwV0eEQS9slMmeb_GckqaNZ7xs9z9mghCIg",
+      "scope": "The first pair has ten and eleven digits. Since ten is one modulo three, five times ten to the power n plus one is divisible by three. For n at least five its quotient is smaller than one hundred to the power n. The digit test includes units and the leading digit.",
+      "source_statement": "For each positive integer $d$, let $a(d)$ be the largest $d$-digit positive integer whose square uses only the decimal digits $6,7,8,9$, when such an integer exists.\n\nFor every integer $n\\ge5$, do both maxima exist with\n\n$$a(2n)=100^n-\\frac{5\\cdot10^n+1}{3},\\qquad a(2n+1)=10a(2n)+6\\,?$$"
+    },
+    "dependencies": "Natural number arithmetic, decimal digits, finite indexing and comparison.",
+    "domains": "The length d and root x are natural numbers. The lengths under consideration are positive. Base ten powers bound the root. Division and remainder extract the digits of its square.",
+    "nonvacuity": "Three squares to nine. The ten-digit candidate 9999833333 has square 99996666687777888889.",
+    "preparer": "site-publication-19fc5cd9f075ea376bb9ebd35633b888f191e395",
+    "reviewer": "site-review-yl71SlL5VwV0eEQS9slMmeb_GckqaNZ7xs9z9mghCIg",
+    "source_sha256": "004394556c2c76f033bee3a9521b1730e83e9433ecce5d8e9c4fadbc771ce1f8",
+    "target_digest": "010a40dad2f41ad80bdb3e4fafe2b487b557900cf893052f472bbf3e331409cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhining Yang",
+      "Jinyuan Wang"
+    ],
+    "locator": "Zhining Yang, OEIS A379603, revision twenty-nine, lines five through eight, the joint conjecture on maxima for even and odd lengths.",
+    "path": "README.md",
+    "prior_credit": "Zhining Yang proposed the pattern and gave the odd formula. Jinyuan Wang corrected the even formula and raised the question of maximality in December 2024. N. J. A. Sloane made the common threshold explicit in January 2025.",
+    "revision": "19fc5cd9f075ea376bb9ebd35633b888f191e395",
+    "sha256": "004394556c2c76f033bee3a9521b1730e83e9433ecce5d8e9c4fadbc771ce1f8"
+  },
+  "source_digest": "004394556c2c76f033bee3a9521b1730e83e9433ecce5d8e9c4fadbc771ce1f8",
+  "sources": {
+    "README.md": {
+      "sha256": "004394556c2c76f033bee3a9521b1730e83e9433ecce5d8e9c4fadbc771ce1f8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Basic\n\ndef yangAdmissible (d x : ℕ) : Prop :=\n  10 ^ (d - 1) ≤ x ∧ x < 10 ^ d ∧\n    ∀ i : ℕ, 10 ^ i ≤ x ^ 2 → 5 < (x ^ 2 / 10 ^ i) % 10\n\ndef yangMaximum (d x : ℕ) : Prop :=\n  yangAdmissible d x ∧ ∀ y : ℕ, yangAdmissible d y → y ≤ x\n\ndef yangEven (n : ℕ) : ℕ :=\n  100 ^ n - (5 * 10 ^ n + 1) / 3\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 ≤ n →\n    yangMaximum (2 * n) (yangEven n) ∧\n    yangMaximum (2 * n + 1) (10 * yangEven n + 6)\n",
+    "state": "preparing",
+    "target_digest": "010a40dad2f41ad80bdb3e4fafe2b487b557900cf893052f472bbf3e331409cb"
+  },
+  "target_id": "proposition"
+}
